@@ -1,0 +1,34 @@
+services:
+  orchestrator:
+    build: .
+    command: uvicorn edge_orchestrator.orchestrator:app --host 0.0.0.0 --port 8000
+    ports: ["18000:8000"]
+    volumes: ["./edge_orchestrator.db:/app/edge_orchestrator.db"]
+    environment: ["PYTHONUNBUFFERED=1", "EDGE_AGENT_EXECUTION=true"]
+  edge-node-1:
+    build: .
+    command: uvicorn edge_agents.agent:app --host 0.0.0.0 --port 8100
+    depends_on: [orchestrator]
+    cpus: 0.5
+    mem_limit: 512m
+    environment: ["NODE_NAME=edge-node-1", "DEVICE_PROFILE=low_capacity", "ORCHESTRATOR_URL=http://orchestrator:8000"]
+  edge-node-2:
+    build: .
+    command: uvicorn edge_agents.agent:app --host 0.0.0.0 --port 8100
+    depends_on: [orchestrator]
+    cpus: 1.0
+    mem_limit: 1g
+    environment: ["NODE_NAME=edge-node-2", "DEVICE_PROFILE=mid_capacity", "ORCHESTRATOR_URL=http://orchestrator:8000"]
+  edge-node-3:
+    build: .
+    command: uvicorn edge_agents.agent:app --host 0.0.0.0 --port 8100
+    depends_on: [orchestrator]
+    cpus: 2.0
+    mem_limit: 2g
+    environment: ["NODE_NAME=edge-node-3", "DEVICE_PROFILE=high_capacity", "ORCHESTRATOR_URL=http://orchestrator:8000"]
+  dashboard:
+    build: .
+    command: streamlit run dashboard.py --server.address 0.0.0.0 --server.port 8501
+    ports: ["18501:8501"]
+    environment: ["ORCHESTRATOR_URL=http://orchestrator:8000"]
+    depends_on: [orchestrator]

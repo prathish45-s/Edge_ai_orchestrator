@@ -1,0 +1,63 @@
+{
+  "seed": 42,
+  "tasks": 20,
+  "evaluation_mode": "shared-host measured inference; scheduling, device profiles, and fault-free placement are simulated",
+  "results": {
+    "round_robin": {
+      "average_inference_latency_ms": 0.95,
+      "task_completion_rate": 1.0,
+      "task_failure_rate": 0.0,
+      "deadline_violation_rate": 0.0,
+      "average_host_cpu_percent": 7.38,
+      "average_host_ram_percent": 74.6,
+      "throughput_tasks_per_second": 1052.831,
+      "energy_proxy_index": 0.0274,
+      "successful_recoveries": 0,
+      "recovery_time_ms": null,
+      "unnecessary_migrations": null,
+      "metrics_note": "Inference latency and host utilization measured on one shared host. Recovery and migration metrics are not measured in this fault-free run. Device placement is simulated."
+    },
+    "least_loaded": {
+      "average_inference_latency_ms": 0.256,
+      "task_completion_rate": 1.0,
+      "task_failure_rate": 0.0,
+      "deadline_violation_rate": 0.0,
+      "average_host_cpu_percent": 0.0,
+      "average_host_ram_percent": 74.6,
+      "throughput_tasks_per_second": 3906.708,
+      "energy_proxy_index": 0.0,
+      "successful_recoveries": 0,
+      "recovery_time_ms": null,
+      "unnecessary_migrations": null,
+      "metrics_note": "Inference latency and host utilization measured on one shared host. Recovery and migration metrics are not measured in this fault-free run. Device placement is simulated."
+    },
+    "fixed_threshold": {
+      "average_inference_latency_ms": 0.248,
+      "task_completion_rate": 1.0,
+      "task_failure_rate": 0.0,
+      "deadline_violation_rate": 0.0,
+      "average_host_cpu_percent": 4.79,
+      "average_host_ram_percent": 74.6,
+      "throughput_tasks_per_second": 4025.036,
+      "energy_proxy_index": 0.0013,
+      "successful_recoveries": 0,
+      "recovery_time_ms": null,
+      "unnecessary_migrations": null,
+      "metrics_note": "Inference latency and host utilization measured on one shared host. Recovery and migration metrics are not measured in this fault-free run. Device placement is simulated."
+    },
+    "proposed_risk_aware": {
+      "average_inference_latency_ms": 0.239,
+      "task_completion_rate": 1.0,
+      "task_failure_rate": 0.0,
+      "deadline_violation_rate": 0.0,
+      "average_host_cpu_percent": 0.0,
+      "average_host_ram_percent": 74.64,
+      "throughput_tasks_per_second": 4183.138,
+      "energy_proxy_index": 0.0,
+      "successful_recoveries": 0,
+      "recovery_time_ms": null,
+      "unnecessary_migrations": null,
+      "metrics_note": "Inference latency and host utilization measured on one shared host. Recovery and migration metrics are not measured in this fault-free run. Device placement is simulated."
+    }
+  }
+}
